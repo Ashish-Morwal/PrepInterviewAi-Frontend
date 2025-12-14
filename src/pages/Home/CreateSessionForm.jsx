@@ -50,7 +50,7 @@ const CreateSessionForm = () => {
         }
       );
 
-      const generatedQuestions = aiResponse.data;
+      const generatedQuestions = aiResponse.data.questions;
 
       const response = await axiosInstance.post(API_PATHS.SESSION.CREATE, {
         ...formData,

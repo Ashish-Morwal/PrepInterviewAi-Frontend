@@ -1,5 +1,4 @@
 import React from "react";
-
 const RoleInfoHeader = ({
   role,
   topicsToFocus,

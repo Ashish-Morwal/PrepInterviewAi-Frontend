@@ -11,9 +11,22 @@ const AIResponsePreview = ({ content }) => {
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          p({ children }) {
+            return <div className="mb-2">{children}</div>;
+          },
+
           code({ inline, className, children }) {
             const match = /language-(\w+)/.exec(className || "");
-            return !inline ? (
+
+            if (inline) {
+              return (
+                <code className="bg-gray-100 px-1 rounded text-sm">
+                  {children}
+                </code>
+              );
+            }
+
+            return (
               <SyntaxHighlighter
                 style={oneLight}
                 language={match?.[1] || ""}
@@ -21,10 +34,6 @@ const AIResponsePreview = ({ content }) => {
               >
                 {String(children).replace(/\n$/, "")}
               </SyntaxHighlighter>
-            ) : (
-              <code className="bg-gray-100 px-1 rounded text-sm">
-                {children}
-              </code>
             );
           },
         }}
